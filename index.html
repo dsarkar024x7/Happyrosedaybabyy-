@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rose Day 🌹</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+/* Cute pink gradient + sparkles */
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+    radial-gradient(circle at 20% 20%, #ffd6e0 0%, transparent 35%),
+    radial-gradient(circle at 80% 30%, #ffe6f0 0%, transparent 35%),
+    linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+}
+
+/* Card */
+.card{
+  background:#fff;
+  padding:26px;
+  border-radius:22px;
+  width:92%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 22px 45px rgba(0,0,0,0.25);
+  animation:pop .9s ease;
+}
+@keyframes pop{from{transform:scale(.85);opacity:0;}to{transform:scale(1);opacity:1;}}
+
+h1{color:#ff4d6d;margin:6px 0;}
+p{color:#444;line-height:1.55}
+
+/* Buttons */
+button{
+  margin:10px;
+  padding:12px 22px;
+  border:none;
+  border-radius:30px;
+  font-size:16px;
+  cursor:pointer;
+}
+.yes{background:#ff4d6d;color:#fff;}
+.no{background:#eee;}
+
+/* Floating rose */
+.rose{font-size:52px;animation:float 2s infinite alternate;}
+@keyframes float{from{transform:translateY(0);}to{transform:translateY(-12px);}}
+
+/* Cute cheek-kiss (emoji, gif-like) */
+.kiss{font-size:40px;animation:kiss 1.4s infinite alternate;}
+@keyframes kiss{from{transform:scale(1);}to{transform:scale(1.1);}}
+
+/* Falling hearts */
+.hearts{position:absolute;inset:0;pointer-events:none;}
+.heart{
+  position:absolute;color:#ff4d6d;font-size:18px;
+  animation:fall 6s linear infinite;
+}
+@keyframes fall{from{top:-10%;}to{top:110%;}}
+
+/* Sparkles */
+.sparkle{
+  position:absolute; color:#ffb3c6; font-size:14px;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.4;}to{opacity:1;}}
+</style>
+</head>
+<body>
+
+<div class="hearts">
+  <div class="heart" style="left:10%">💗</div>
+  <div class="heart" style="left:28%">💞</div>
+  <div class="heart" style="left:46%">💕</div>
+  <div class="heart" style="left:64%">💖</div>
+  <div class="heart" style="left:82%">💘</div>
+</div>
+<div class="sparkle" style="top:12%;left:18%">✨</div>
+<div class="sparkle" style="top:18%;left:78%">✨</div>
+<div class="sparkle" style="top:82%;left:32%">✨</div>
+
+<div class="card" id="card">
+  <div class="rose">🌹</div>
+  <div class="kiss">👦🏻😘👧🏻</div>
+  <h1>Hi Babyy 💝</h1>
+  <p>Will you accept my rose?</p>
+  <button class="yes" onclick="accept()">Yes 🌹</button>
+  <button class="no" onclick="nope()">No 🙈</button>
+</div>
+
+<script>
+let noCount = 0;
+
+function accept(){
+  document.getElementById("card").innerHTML = `
+    <div class="rose">🌹🌹</div>
+    <div class="kiss">👦🏻😘👧🏻</div>
+    <h1>Happy Rose Day 🌹</h1>
+    <p>
+      Meri pyaari <b>MishtiShona</b> 😘<br><br>
+      Aap hamesha mere saath rehna babyy 🥺💝🧿<br>
+      Aapke bina sab kuch thoda sa adhura lagta hai 🤍<br><br>
+      Aur mere se jo bhi galtiyan hui hain,
+      unke liye dil se <b>sorry</b> 🌸<br><br>
+      <b>From Daksh</b> 💝
+    </p>
+  `;
+}
+
+function nope(){
+  noCount++;
+  if(noCount === 1){
+    alert("Ek baar phir socho babyy 🥺🌹");
+  } else if(noCount === 2){
+    alert("Rose abhi bhi yahin hai… just for you 😘🌹");
+  } else {
+    // playful nudge: swap buttons so Yes is easier 😄
+    const card = document.getElementById("card");
+    card.innerHTML = `
+      <div class="rose">🌹</div>
+      <h1>Babyy 😘</h1>
+      <p>Lagta hai Yes hi sahi lag raha hai 🙈💗</p>
+      <button class="yes" onclick="accept()">Yes 🌹</button>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
